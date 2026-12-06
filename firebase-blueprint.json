@@ -1,0 +1,407 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil akun guru dan administrator SMART CBT SDN 04 Popayato Barat.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "pending"] },
+        "nip": { "type": "string", "maxLength": 40 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "schoolName", "isActive", "createdAt", "updatedAt"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Rombongan belajar / kelas di SDN 04 Popayato Barat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "gradeLevel": { "type": "integer" },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "semester": { "type": "string", "enum": ["1", "2"] },
+        "homeroomTeacherName": { "type": "string", "maxLength": 120 },
+        "studentCount": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "gradeLevel", "academicYear", "semester", "studentCount", "isActive", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Data peserta didik beserta nomor peserta, PIN ujian, dan metadata sinkronisasi otomatis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nisn": { "type": "string", "maxLength": 30 },
+        "nis": { "type": "string", "maxLength": 30 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 80 },
+        "participantNumber": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "pin": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "status": { "type": "string", "enum": ["active", "inactive", "graduated"] },
+        "syncSource": { "type": "string", "enum": ["manual", "csv", "excel", "auto_sync"] },
+        "syncKey": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "gender", "classId", "className", "participantNumber", "pin", "status", "syncSource", "syncKey", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Mata pelajaran yang diajarkan dan diujikan pada CBT.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "gradeLevel": { "type": "integer" },
+        "kkm": { "type": "integer" },
+        "description": { "type": "string", "maxLength": 400 },
+        "isActive": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "gradeLevel", "kkm", "isActive", "ownerId", "createdAt", "updatedAt"]
+    },
+    "QuestionBank": {
+      "title": "QuestionBank",
+      "description": "Butir soal bank soal guru (termasuk kunci jawaban & pembahasan, tertutup bagi siswa).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semester": { "type": "string", "enum": ["1", "2"] },
+        "topic": { "type": "string", "maxLength": 160 },
+        "learningObjective": { "type": "string", "maxLength": 400 },
+        "questionType": { "type": "string", "enum": ["multiple_choice", "complex_multiple_choice", "matching", "short_answer", "essay"] },
+        "questionText": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "weight": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sourceDocument": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["draft", "approved", "archived"] },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subjectId", "classId", "semester", "questionType", "questionText", "weight", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Konfigurasi ujian digital, jadwal, durasi, kode akses, dan aturan keamanan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "semester": { "type": "string", "enum": ["1", "2"] },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "examCode": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9\\-]+$" },
+        "mode": { "type": "string", "enum": ["scheduled", "instant"] },
+        "status": { "type": "string", "enum": ["draft", "active", "completed", "archived"] },
+        "durationMinutes": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "maxScore": { "type": "number" },
+        "kkm": { "type": "number" },
+        "instructions": { "type": "string", "maxLength": 3000 },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "requirePin": { "type": "boolean" },
+        "singleActiveSession": { "type": "boolean" },
+        "maxViolations": { "type": "integer" },
+        "publishResults": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subjectId", "classId", "semester", "academicYear", "examCode", "mode", "status", "durationMinutes", "questionCount", "maxScore", "kkm", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ExamQuestion": {
+      "title": "ExamQuestion",
+      "description": "Butir soal ujian tersanitasi (tanpa kunci jawaban) yang ditampilkan ke peserta.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionBankId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderIndex": { "type": "integer" },
+        "questionType": { "type": "string", "enum": ["multiple_choice", "complex_multiple_choice", "matching", "short_answer", "essay"] },
+        "questionText": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "weight": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "questionBankId", "orderIndex", "questionType", "questionText", "weight", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ExamParticipant": {
+      "title": "ExamParticipant",
+      "description": "Status kepesertaan siswa dalam ujian tertentu.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["registered", "in_progress", "submitted", "graded"] },
+        "attemptsUsed": { "type": "integer" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "studentId", "studentName", "classId", "status", "attemptsUsed", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ExamSession": {
+      "title": "ExamSession",
+      "description": "Sesi aktif pengerjaan ujian siswa termasuk proteksi sesi tunggal dan timer resmi.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["active", "submitted", "expired", "terminated"] },
+        "violationCount": { "type": "integer" },
+        "deviceInfo": { "type": "string", "maxLength": 200 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "studentId", "status", "violationCount", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Answer": {
+      "title": "Answer",
+      "description": "Jawaban siswa per butir soal dengan kunci idempotensi autosave.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examQuestionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "gradingStatus": { "type": "string", "enum": ["pending", "auto_graded", "manual_graded"] },
+        "scoreAwarded": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sessionId", "examId", "studentId", "examQuestionId", "idempotencyKey", "gradingStatus", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Result": {
+      "title": "Result",
+      "description": "Rekapitulasi nilai dan ketuntasan ujian per peserta didik.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalScore": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "finalGrade": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "essayPendingCount": { "type": "integer" },
+        "passedKkm": { "type": "boolean" },
+        "gradingStatus": { "type": "string", "enum": ["BELUM DINILAI", "SELESAI"] },
+        "teacherComment": { "type": "string", "maxLength": 1000 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "studentId", "classId", "subjectId", "totalScore", "maxScore", "finalGrade", "gradingStatus", "ownerId", "createdAt", "updatedAt"]
+    },
+    "EssayGrading": {
+      "title": "EssayGrading",
+      "description": "Penilaian subjektif soal uraian oleh guru beserta rubrik dan komentar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "answerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examQuestionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "maxScore": { "type": "number" },
+        "awardedScore": { "type": "number" },
+        "teacherComment": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["BELUM DINILAI", "DINILAI"] },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "answerId", "examId", "studentId", "examQuestionId", "maxScore", "awardedScore", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ViolationLog": {
+      "title": "ViolationLog",
+      "description": "Log pelanggaran integritas ujian SMART CBT Secure Exam System.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "eventType": { "type": "string", "enum": ["tab_switch", "window_blur", "fullscreen_exit", "screenshot_attempt", "duplicate_session"] },
+        "severity": { "type": "string", "enum": ["warning_1", "warning_2", "flagged_for_review"] },
+        "followUpStatus": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "details": { "type": "string", "maxLength": 400 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examId", "sessionId", "studentId", "studentName", "eventType", "severity", "followUpStatus", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Catatan audit aktivitas penting sistem SMART CBT.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetCollection": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "action", "targetCollection", "summary", "createdAt"]
+    },
+    "SchoolSetting": {
+      "title": "SchoolSetting",
+      "description": "Pengaturan lembaga SDN 04 Popayato Barat dan konfigurasi sinkronisasi siswa otomatis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "nss": { "type": "string", "maxLength": 40 },
+        "npsn": { "type": "string", "maxLength": 40 },
+        "district": { "type": "string", "maxLength": 120 },
+        "motto": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "activeSemester": { "type": "string", "enum": ["1", "2"] },
+        "defaultKkm": { "type": "integer" },
+        "autoSyncEnabled": { "type": "boolean" },
+        "autoSyncIntervalMinutes": { "type": "integer" },
+        "autoSyncStatus": { "type": "string", "enum": ["idle", "syncing", "synced", "error"] },
+        "lastAutoSyncSummary": { "type": "string", "maxLength": 300 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolName", "academicYear", "activeSemester", "defaultKkm", "autoSyncEnabled", "autoSyncIntervalMinutes", "ownerId", "createdAt", "updatedAt"]
+    },
+    "PublicExamLookup": {
+      "title": "PublicExamLookup",
+      "description": "Metadata ujian tersanitasi yang dapat diakses peserta berdasarkan kode ujian tepat (tanpa kunci jawaban dan hanya menyimpan hash SHA-256 PIN).",
+      "type": "object",
+      "properties": {
+        "examCode": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9\\-]+$" },
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 80 },
+        "durationMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "active", "completed", "archived"] },
+        "requirePin": { "type": "boolean" },
+        "singleActiveSession": { "type": "boolean" },
+        "maxViolations": { "type": "integer" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examCode", "examId", "title", "schoolName", "subjectId", "classId", "durationMinutes", "status", "requirePin", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Akun guru dan administrator (PII dilindungi khusus pemilik atau admin)."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "Daftar kelas / rombongan belajar sekolah."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Data peserta didik tersinkronisasi real-time dan bulk auto-sync."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Daftar mata pelajaran beserta KKM."
+    },
+    "/questionBanks/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionBank" },
+      "description": "Bank soal guru (termasuk kunci jawaban dan pembahasan, tertutup bagi siswa)."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Data konfigurasi, jadwal, dan kode akses ujian."
+    },
+    "/publicExams/{examCode}": {
+      "schema": { "$ref": "#/entities/PublicExamLookup" },
+      "description": "Lookup kode ujian publik tersanitasi (get by exact code only, tanpa list, tanpa kunci jawaban, PIN dalam bentuk hash SHA-256)."
+    },
+    "/examQuestions/{examQuestionId}": {
+      "schema": { "$ref": "#/entities/ExamQuestion" },
+      "description": "Soal ujian tersanitasi tanpa kunci jawaban."
+    },
+    "/examParticipants/{participantId}": {
+      "schema": { "$ref": "#/entities/ExamParticipant" },
+      "description": "Peserta yang diizinkan mengikuti ujian."
+    },
+    "/examSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ExamSession" },
+      "description": "Sesi ujian aktif peserta didik."
+    },
+    "/answers/{answerId}": {
+      "schema": { "$ref": "#/entities/Answer" },
+      "description": "Jawaban siswa per butir soal dengan idempotensi autosave."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/Result" },
+      "description": "Rekapitulasi nilai dan analisis ketuntasan ujian."
+    },
+    "/essayGradings/{gradingId}": {
+      "schema": { "$ref": "#/entities/EssayGrading" },
+      "description": "Penilaian manual soal uraian oleh guru."
+    },
+    "/violationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ViolationLog" },
+      "description": "Catatan pelanggaran integritas ujian."
+    },
+    "/auditLogs/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Log audit sistem yang bersifat append-only."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSetting" },
+      "description": "Profil sekolah SDN 04 Popayato Barat dan konfigurasi sinkronisasi otomatis."
+    }
+  }
+}

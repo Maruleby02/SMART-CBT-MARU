@@ -1,0 +1,8 @@
+{
+  "name": "SMART CBT - SDN 04 Popayato Barat",
+  "description": "Smart Computer Based Test berbantuan kecerdasan artifisial untuk pengelolaan soal, pelaksanaan ujian digital, penilaian, dan analisis hasil asesmen di SDN 04 Popayato Barat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
